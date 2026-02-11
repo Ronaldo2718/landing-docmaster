@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocMaster - Organize Todos os Documentos da Sua Família em Um Só Lugar</title>
+  
+  <!-- SEO -->
+  <meta name="description" content="Organize, gerencie e proteja todos os documentos da sua família com segurança. Acesso rápido, alertas de vencimento, e backup na nuvem.">
+  <meta name="keywords" content="organização de documentos, documentos familiares, gestão de documentos, documentos digitais">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="DocMaster - Seus Documentos Organizados">
+  <meta property="og:description" content="A forma mais simples de organizar documentos pessoais e familiares">
+  <meta property="og:type" content="website">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2c5f2d;
+      --primary-light: #97c3a0;
+      --primary-dark: #1a3a1b;
+      --accent: #d4a574;
+      --bg: #fafafa;
+      --text: #1a1a1a;
+      --text-light: #666;
+      --border: #e0e0e0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(44, 95, 45, 0.2);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge {
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .trust-item span {
+      opacity: 0.9;
+      font-size: 0.875rem;
+    }
+
+    /* Features */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .section-header p {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* Problem-Solution */
+    .problem-solution {
+      background: white;
+    }
+
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .problem {
+      background: #fff5f5;
+      padding: 2rem;
+      border-radius: 12px;
+      border-left: 4px solid #ef4444;
+    }
+
+    .solution {
+      background: #f0fdf4;
+      padding: 2rem;
+      border-radius: 12px;
+      border-left: 4px solid #10b981;
+    }
+
+    .problem h3, .solution h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem ul, .solution ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .problem li, .solution li {
+      padding: 0.75rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .problem li:before {
+      content: "✗";
+      position: absolute;
+      left: 0;
+      color: #ef4444;
+      font-weight: bold;
+    }
+
+    .solution li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    /* Pricing */
+    .pricing {
+      background: var(--bg);
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border: 3px solid var(--primary);
+      transform: scale(1.05);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-period {
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .pricing-features li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-features li:before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+    }
+
+    .testimonial-info strong {
+      display: block;
+      color: var(--primary-dark);
+    }
+
+    .testimonial-info span {
+      color: var(--text-light);
+      font-size: 0.875rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-section p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer h4 {
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.125rem;
+      }
+
+      .ps-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .pricing-card.featured {
+        transform: none;
+      }
+
+      .trust-badge {
+        gap: 1.5rem;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feature-card, .testimonial, .pricing-card {
+      animation: fadeIn 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav">
+      <a href="#" class="logo">
+        <span>📂</span>
+        DocMaster
+      </a>
+      <div class="nav-links">
+        <a href="#features">Recursos</a>
+        <a href="#pricing">Preços</a>
+        <a href="#testimonials">Depoimentos</a>
+        <a href="https://doc-master.ronaldo-s-araujo.workers.dev" class="btn btn-primary">Acessar App</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Seus Documentos Familiares, Organizados e Seguros</h1>
+      <p>Pare de perder tempo procurando documentos. Organize RG, CPF, CNH, certidões, escrituras e muito mais em um só lugar. Acesse de qualquer lugar, receba alertas de vencimento.</p>
+      <div class="hero-cta">
+        <a href="https://doc-master.ronaldo-s-araujo.workers.dev" class="btn btn-primary" style="font-size: 1.125rem; padding: 1.125rem 2.5rem;">Começar Grátis Agora</a>
+        <a href="#features" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1.125rem 2.5rem;">Ver Como Funciona</a>
+      </div>
+
+      <div class="trust-badge">
+        <div class="trust-item">
+          <strong>100%</strong>
+          <span>Seguro</span>
+        </div>
+        <div class="trust-item">
+          <strong>⚡</strong>
+          <span>Acesso Rápido</span>
+        </div>
+        <div class="trust-item">
+          <strong>📱</strong>
+          <span>Mobile & Desktop</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem/Solution -->
+  <section class="section problem-solution">
+    <div class="section-header">
+      <h2>Situações da Vida que Todos Enfrentamos</h2>
+      <p>DocMaster foi criado pensando em momentos que realmente importam</p>
+    </div>
+    <div class="ps-grid">
+      <div class="problem">
+        <h3>😰 Desafios do Dia a Dia</h3>
+        <ul>
+          <li>Documentos espalhados em gavetas, pastas e caixas</li>
+          <li>Perda de tempo procurando quando precisa urgentemente</li>
+          <li>Dificuldade em viagens: "Onde está o passaporte?"</li>
+          <li>Pais idosos esquecem onde guardaram documentos importantes</li>
+          <li>Filhos não sabem onde os pais guardam escrituras, testamentos</li>
+          <li>Em situações delicadas (hospitalização, falecimento), família não encontra documentos necessários</li>
+          <li>Risco de perda ou dano de documentos insubstituíveis</li>
+          <li>Sem backup em caso de incêndio, enchente ou roubo</li>
+        </ul>
+      </div>
+      <div class="solution">
+        <h3>💚 Tranquilidade e Cuidado</h3>
+        <ul>
+          <li>Todos os documentos organizados e facilmente localizáveis</li>
+          <li>Encontre qualquer documento em segundos, mesmo em emergências</li>
+          <li>Viaje tranquilo: acesse documentos de qualquer lugar do mundo</li>
+          <li>Pais idosos podem compartilhar acesso com filhos de confiança</li>
+          <li>Filhos cuidadores acessam documentos dos pais com permissão</li>
+          <li>Em momentos difíceis, família tem acesso rápido a tudo que precisa</li>
+          <li>Backup seguro: documentos preservados mesmo em imprevistos</li>
+          <li>Cópias digitais de certidões, escrituras e documentos importantes</li>
+          <li>Registro de senhas e dicas em local seguro e acessível</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Casos de Uso Específicos -->
+    <div style="margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div style="background: #f0f9ff; padding: 2rem; border-radius: 12px; border-left: 4px solid #0ea5e9;">
+        <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary-dark);">👨‍👩‍👧‍👦 Para Famílias</h4>
+        <p style="color: var(--text-light); line-height: 1.8;">
+          Organize documentos de todos: você, cônjuge, filhos e até pets. Cada membro com seus documentos, tudo acessível quando precisar.
+        </p>
+      </div>
+
+      <div style="background: #fef3c7; padding: 2rem; border-radius: 12px; border-left: 4px solid #f59e0b;">
+        <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary-dark);">👵 Para Cuidar de Pais Idosos</h4>
+        <p style="color: var(--text-light); line-height: 1.8;">
+          Seus pais podem compartilhar acesso com você. Ajude-os a encontrar documentos, acompanhe vencimentos de medicamentos, e tenha tudo organizado para consultas médicas.
+        </p>
+      </div>
+
+      <div style="background: #f3e8ff; padding: 2rem; border-radius: 12px; border-left: 4px solid #a855f7;">
+        <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary-dark);">✈️ Para Viajantes</h4>
+        <p style="color: var(--text-light); line-height: 1.8;">
+          Acesse passaportes, vistos, cartões de vacinação e apólices de seguro de qualquer lugar. Tenha cópias digitais caso precise de segunda via urgente.
+        </p>
+      </div>
+
+      <div style="background: #fce7f3; padding: 2rem; border-radius: 12px; border-left: 4px solid #ec4899;">
+        <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary-dark);">🏥 Para Momentos Delicados</h4>
+        <p style="color: var(--text-light); line-height: 1.8;">
+          Em situações de saúde, hospitalização ou perda de um ente querido, tenha acesso rápido a documentos essenciais: planos de saúde, seguros, testamentos e contatos importantes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <h2>Tudo que Você Precisa em Um Só Lugar</h2>
+      <p>Recursos poderosos para organizar a vida documental da sua família</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗂️</div>
+        <h3>Organização por Categorias</h3>
+        <p>Crie categorias personalizadas: Pessoal, Saúde, Veículos, Imóveis, Financeiro e muito mais.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Titulares Múltiplos</h3>
+        <p>Organize por pessoa: você, cônjuge, filhos, até pets! Cada um com seus documentos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Compartilhamento Seguro</h3>
+        <p>Compartilhe acesso com familiares de confiança. Ideal para filhos cuidarem de pais idosos ou cônjuges gerenciarem documentos juntos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Alertas de Vencimento</h3>
+        <p>Receba avisos 90 dias antes. Nunca mais perca prazos de CNH, passaportes ou certificados.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Localização Física</h3>
+        <p>Registre onde estão guardados os originais dos seus documentos, escrituras, apólices, etc: Cofre, Gaveta, Pasta Azul. Encontre rapidamente quando precisar.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📎</div>
+        <h3>Anexar Arquivos</h3>
+        <p>Tire fotos ou anexe PDFs dos seus documentos. Tenha cópia digital sempre à mão.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Busca Rápida</h3>
+        <p>Encontre qualquer documento em segundos. Busca por nome, tipo, categoria ou titular.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">☎️</div>
+        <h3>Contatos de Emergência</h3>
+        <p>Guarde telefones importantes: advogado, contador, médicos. Tudo em um só lugar.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>100% Seguro</h3>
+        <p>Dados criptografados e armazenados com segurança. Você controla quem tem acesso.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Acesse de Qualquer Lugar</h3>
+        <p>Funciona no celular, tablet e computador. Seus documentos sempre com você.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section pricing" id="pricing">
+    <div class="section-header">
+      <h2>Escolha Seu Plano</h2>
+      <p>Experimente grátis por 30 dias. Sem cartão de crédito.</p>
+    </div>
+    <div class="pricing-cards" style="max-width: 700px;">
+      <div class="pricing-card">
+        <h3>Família</h3>
+        <div class="price">R$ 9,90</div>
+        <div class="price-period">por mês</div>
+        <ul class="pricing-features">
+          <li>Até 50 documentos</li>
+          <li>Até 5 categorias</li>
+          <li>Até 2 titulares</li>
+          <li>Upload de arquivos (PDFs/fotos)</li>
+          <li>Alertas de vencimento (90 dias)</li>
+          <li>Backup automático na nuvem</li>
+          <li>Acesso mobile e desktop</li>
+          <li>Suporte por email</li>
+        </ul>
+        <a href="https://doc-master.ronaldo-s-araujo.workers.dev" class="btn btn-primary" style="width: 100%;">Testar 30 Dias Grátis</a>
+        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light);">Sem cartão de crédito</p>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Mais Popular</div>
+        <h3>Premium</h3>
+        <div class="price">R$ 19,90</div>
+        <div class="price-period">por mês</div>
+        <ul class="pricing-features">
+          <li>Até 500 documentos</li>
+          <li>Categorias ilimitadas</li>
+          <li>Titulares ilimitados</li>
+          <li>Upload de arquivos (PDFs/fotos)</li>
+          <li>Alertas de vencimento (90 dias)</li>
+          <li>Backup automático na nuvem</li>
+          <li>Relatórios personalizados</li>
+          <li>Acesso mobile e desktop</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <a href="https://doc-master.ronaldo-s-araujo.workers.dev" class="btn btn-primary" style="width: 100%;">Testar 30 Dias Grátis</a>
+        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light);">Sem cartão de crédito</p>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: white; border-radius: 12px; max-width: 700px; margin-left: auto; margin-right: auto;">
+      <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">✨ Teste Grátis por 30 Dias</h3>
+      <p style="color: var(--text-light); line-height: 1.8;">
+        Experimente todos os recursos sem compromisso. <strong>Não pedimos cartão de crédito.</strong><br>
+        Após 30 dias, escolha o plano que melhor se adapta à sua família.
+      </p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="section-header">
+      <h2>O Que Nossos Usuários Dizem</h2>
+      <p>Milhares de famílias já organizaram seus documentos</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p class="testimonial-text">"Finalmente consigo encontrar todos os documentos da minha família em segundos! Os alertas de vencimento já me salvaram várias vezes."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div class="testimonial-info">
+            <strong>Maria Silva</strong>
+            <span>São Paulo, SP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <p class="testimonial-text">"Uso para organizar documentos meus, da minha esposa e dos meus dois filhos. Tudo em um só lugar, super prático!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">J</div>
+          <div class="testimonial-info">
+            <strong>João Santos</strong>
+            <span>Rio de Janeiro, RJ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <p class="testimonial-text">"A função de anexar fotos é sensacional. Digitalizei todos os documentos importantes e agora tenho backup de tudo na nuvem."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div class="testimonial-info">
+            <strong>Ana Oliveira</strong>
+            <span>Brasília, DF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-section">
+    <h2>Comece a Organizar Hoje Mesmo</h2>
+    <p>Cadastre-se grátis em menos de 1 minuto. Não precisa cartão de crédito.</p>
+    <a href="https://doc-master.ronaldo-s-araujo.workers.dev" class="btn btn-primary" style="background: white; color: var(--primary); font-size: 1.125rem; padding: 1.125rem 2.5rem;">Criar Conta Grátis →</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">
+          <span>📂</span>
+          DocMaster
+        </div>
+        <p style="color: rgba(255,255,255,0.7);">A forma mais simples de organizar documentos pessoais e familiares.</p>
+      </div>
+
+      <div>
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#features">Recursos</a></li>
+          <li><a href="#pricing">Preços</a></li>
+          <li><a href="https://doc-master.ronaldo-s-araujo.workers.dev">Acessar App</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#">Central de Ajuda</a></li>
+          <li><a href="#">Tutoriais</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">LGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 DocMaster. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll para links internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
